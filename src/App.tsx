@@ -1,9 +1,12 @@
+
 import { useState, type CSSProperties } from 'react'
 import { HomePage } from './pages/HomePage'
 import { AboutPage } from './pages/AboutPage'
+import { AuthPage } from './pages/AuthPage'
+import { useAuth } from './context/AuthContext'
 import './App.css'
 
-export type PageRoute = 'home' | 'about'
+export type PageRoute = 'home' | 'about' | 'auth'
 
 const palette = {
   bgDark: '#111110',
@@ -162,9 +165,13 @@ function BrandMark({ onGoHome }: { onGoHome: () => void }) {
       <div style={layoutStyles.brandBadge}>
         <span style={layoutStyles.brandBadgeCrest}>R</span>
       </div>
+
       <div style={layoutStyles.brandText}>
         <span style={layoutStyles.brandTitle}>R.SHIKZ</span>
-        <span style={layoutStyles.brandSubtitle}>SCHOOL OF EXCELLENCE</span>
+
+        <span style={layoutStyles.brandSubtitle}>
+          SCHOOL OF EXCELLENCE
+        </span>
       </div>
     </a>
   )
@@ -173,96 +180,206 @@ function BrandMark({ onGoHome }: { onGoHome: () => void }) {
 export function App() {
   const [page, setPage] = useState<PageRoute>('home')
 
-  const navigateAndScroll = (targetPage: PageRoute, sectionId?: string) => {
+  const { user } = useAuth()
+
+  const [selectedProgramme, setSelectedProgramme] =
+    useState<string | null>(null)
+
+  const [authMode, setAuthMode] =
+    useState<'login' | 'register'>('login')
+
+  const navigateAndScroll = (
+    targetPage: PageRoute,
+    sectionId?: string
+  ) => {
     setPage(targetPage)
+
     requestAnimationFrame(() => {
       if (sectionId) {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+        document
+          .getElementById(sectionId)
+          ?.scrollIntoView({ behavior: 'smooth' })
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth',
+        })
       }
     })
   }
 
+  const handleSignIn = () => {
+    setAuthMode('login')
+    navigateAndScroll('auth')
+  }
+
+  const handleApplyNow = () => {
+    setAuthMode('register')
+    navigateAndScroll('auth')
+  }
+
+  const handleSelectProgramme = (programmeId: string) => {
+    setSelectedProgramme(programmeId)
+    setAuthMode('register')
+    navigateAndScroll('auth')
+  }
+
   return (
     <div id="top" style={layoutStyles.shell}>
-      <header style={layoutStyles.header}>
-        <div style={{ ...layoutStyles.container, ...layoutStyles.headerInner }}>
-          <BrandMark onGoHome={() => navigateAndScroll('home')} />
 
-          <nav style={layoutStyles.nav} aria-label="Primary navigation">
+      {/* Header */}
+      <header style={layoutStyles.header}>
+        <div
+          style={{
+            ...layoutStyles.container,
+            ...layoutStyles.headerInner,
+          }}
+        >
+          <BrandMark
+            onGoHome={() => navigateAndScroll('home')}
+          />
+
+          <nav
+            style={layoutStyles.nav}
+            aria-label="Primary navigation"
+          >
+
+            {/* Home */}
             <button
               type="button"
               style={{
                 ...layoutStyles.navBtn,
-                color: page === 'home' ? palette.gold : palette.inkLight,
+                color:
+                  page === 'home'
+                    ? palette.gold
+                    : palette.inkLight,
               }}
               onClick={() => navigateAndScroll('home')}
             >
               HOME
             </button>
+
+            {/* Courses */}
             <button
               type="button"
               style={layoutStyles.navBtn}
-              onClick={() => navigateAndScroll('home', 'courses')}
+              onClick={() =>
+                navigateAndScroll('home', 'courses')
+              }
             >
               2027 COURSES
             </button>
+
+            {/* About */}
             <button
               type="button"
               style={{
                 ...layoutStyles.navBtn,
-                color: page === 'about' ? palette.gold : palette.inkLight,
+                color:
+                  page === 'about'
+                    ? palette.gold
+                    : palette.inkLight,
               }}
               onClick={() => navigateAndScroll('about')}
             >
               ABOUT
             </button>
+
+            {/* Authentication */}
+            <button
+              type="button"
+              style={{
+                ...layoutStyles.navBtn,
+                color:
+                  page === 'auth'
+                    ? palette.gold
+                    : palette.inkLight,
+              }}
+              onClick={handleSignIn}
+            >
+              {user ? 'MY ACCOUNT' : 'SIGN IN'}
+            </button>
+
+            {/* Apply Now */}
             <button
               type="button"
               style={layoutStyles.navApplyBtn}
-              onClick={() => navigateAndScroll('home', 'apply')}
+              onClick={handleApplyNow}
             >
               APPLY NOW
             </button>
+
           </nav>
         </div>
       </header>
 
+      {/* Main Content */}
       <main style={layoutStyles.main}>
+
         {page === 'about' ? (
-          <AboutPage onExploreCourses={() => navigateAndScroll('home', 'courses')} />
+          <AboutPage
+            onExploreCourses={() =>
+              navigateAndScroll('home', 'courses')
+            }
+          />
+        ) : page === 'auth' ? (
+          <AuthPage
+            key={authMode}
+            initialMode={authMode}
+            programmeId={selectedProgramme}
+          />
         ) : (
           <HomePage
-            onSelectProgramme={() => {
-              document.getElementById('apply-notice')?.scrollIntoView({ behavior: 'smooth' })
-            }}
+            onSelectProgramme={handleSelectProgramme}
           />
         )}
+
       </main>
 
+      {/* Footer */}
       <footer style={layoutStyles.footer}>
-        <div style={{ ...layoutStyles.container, ...layoutStyles.footerInner }}>
-          <BrandMark onGoHome={() => navigateAndScroll('home')} />
+        <div
+          style={{
+            ...layoutStyles.container,
+            ...layoutStyles.footerInner,
+          }}
+        >
+
+          <BrandMark
+            onGoHome={() => navigateAndScroll('home')}
+          />
 
           <div style={layoutStyles.footerContact}>
             <p style={layoutStyles.footerParagraph}>
               72 Dahl Street, Polokwane, Limpopo, South Africa
             </p>
+
             <p style={layoutStyles.footerParagraph}>
-              <a href="tel:0719022531" style={layoutStyles.footerLink}>
+              <a
+                href="tel:0719022531"
+                style={layoutStyles.footerLink}
+              >
                 071 902 2531
               </a>
-              {' · '}
-              <a href="mailto:rshikzschool01@gmail.com" style={layoutStyles.footerLink}>
+
+              {' \u00B7 '}
+
+              <a
+                href="mailto:rshikzschool01@gmail.com"
+                style={layoutStyles.footerLink}
+              >
                 rshikzschool01@gmail.com
               </a>
             </p>
           </div>
 
-          <p style={layoutStyles.footerCopyright}>© 2027 R.Shikz School of Excellence</p>
+          <p style={layoutStyles.footerCopyright}>
+            {'\u00A9'} 2027 R.Shikz School of Excellence
+          </p>
+
         </div>
       </footer>
+
     </div>
   )
 }

@@ -1,0 +1,89 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Check whether the user is authenticated
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Require a verified email address
+    function isEmailVerified() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true;
+    }
+
+    // Check whether the verified user owns the profile
+    function isOwner(userId) {
+      return isEmailVerified()
+        && request.auth.uid == userId;
+    }
+
+    // Validate the user's full name
+    function validName(name) {
+      return name is string
+        && name.size() > 0
+        && name.size() <= 120;
+    }
+
+    // Validate the required profile fields
+    function validProfileFields(data) {
+      return data.keys().hasAll([
+        'uid',
+        'fullName',
+        'email',
+        'role',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'fullName',
+        'email',
+        'role',
+        'createdAt',
+        'updatedAt'
+      ]);
+    }
+
+    // User profile management
+    match /users/{userId} {
+
+      // Verified applicants may only read their own profiles
+      allow get: if isOwner(userId);
+
+      // Secure student profile creation
+      allow create: if isOwner(userId)
+        && validProfileFields(request.resource.data)
+        && request.resource.data.uid == userId
+        && validName(request.resource.data.fullName)
+        && request.resource.data.email is string
+        && request.resource.data.email
+          == request.auth.token.email
+        && request.resource.data.role == 'student'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      // Only permitted personal information may be updated
+      allow update: if isOwner(userId)
+        && validProfileFields(request.resource.data)
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly([
+            'fullName',
+            'updatedAt'
+          ])
+        && validName(request.resource.data.fullName)
+        && request.resource.data.updatedAt == request.time;
+
+      // Prevent unauthorised deletion and listing
+      allow delete, list: if false;
+    }
+
+    // Deny access to all other collections by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

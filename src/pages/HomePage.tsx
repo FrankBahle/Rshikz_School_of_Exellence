@@ -1,124 +1,6 @@
+
 import type { CSSProperties } from 'react'
-
-interface Programme {
-  id: string
-  numberLabel: string
-  title: string
-  meta: string
-  modules: string[]
-  note?: string
-  monthlyFee: string
-  registrationFee: string
-  totalTuition: string
-}
-
-const PROGRAMMES: Programme[] = [
-  {
-    id: 'full-time-phase-1',
-    numberLabel: 'PROGRAMME 01',
-    title: 'Full-Time Phase 1',
-    meta: 'Full-time · 4 months',
-    modules: [
-      'Introduction to basic sewing',
-      'Terminology',
-      'Tools and equipment',
-      'Operating a machine',
-      'Basic skirt',
-      'Basic shirt',
-      'Introduction to fashion drawing',
-    ],
-    monthlyFee: 'R1 700',
-    registrationFee: 'R1 200',
-    totalTuition: 'R6 800',
-  },
-  {
-    id: 'full-time-phase-2',
-    numberLabel: 'PROGRAMME 02',
-    title: 'Full-Time Phase 2',
-    meta: 'Full-time · 4 months',
-    modules: [
-      'Introduction to basic ladies trouser',
-      'Manipulation of skirts',
-      'Fashion drawing',
-      'Ladies jacket',
-    ],
-    monthlyFee: 'R1 700',
-    registrationFee: 'R1 200',
-    totalTuition: 'R6 800',
-  },
-  {
-    id: 'full-time-phase-4',
-    numberLabel: 'PROGRAMME 04',
-    title: 'Full-Time Phase 4',
-    meta: 'Full-time · 4 months',
-    modules: [
-      'Advanced learning',
-      'Corset',
-      "Men's jacket",
-      'Wedding gown',
-      'Introduction to business management',
-    ],
-    monthlyFee: 'R1 700',
-    registrationFee: 'R1 200',
-    totalTuition: 'R6 800',
-  },
-  {
-    id: 'luggage-and-bag',
-    numberLabel: 'PROGRAMME 05',
-    title: 'Luggage & Bag',
-    meta: 'Specialist programme · 6 months',
-    modules: [
-      'Upholstery',
-      'Patterns and measurement',
-      'Ladies handbags',
-      'Side bags',
-      'Backpacks',
-    ],
-    monthlyFee: 'R3 083',
-    registrationFee: 'R1 200',
-    totalTuition: 'R18 500',
-  },
-  {
-    id: 'designers-refiner',
-    numberLabel: 'PROGRAMME 06',
-    title: 'Designers Refiner',
-    meta: 'Specialist programme · 6 months',
-    note: 'Detailed module information will be provided by the academy.',
-    modules: [],
-    monthlyFee: 'R2 350',
-    registrationFee: 'R1 200',
-    totalTuition: 'R14 100',
-  },
-  {
-    id: 'part-time',
-    numberLabel: 'PROGRAMME 07',
-    title: 'Part-Time',
-    meta: 'Part-time · 18 months',
-    note: 'Detailed module information will be provided by the academy.',
-    modules: [],
-    monthlyFee: 'R1 500',
-    registrationFee: 'R1 200',
-    totalTuition: 'R27 000',
-  },
-  {
-    id: 'short-course',
-    numberLabel: 'PROGRAMME 08',
-    title: 'Short Course',
-    meta: 'Short course · 6 months',
-    modules: [
-      'Introduction to basic sewing',
-      'Terminology',
-      'Tools and equipment',
-      'Operating a machine',
-      'Basic pencil skirt',
-      'Basic shirt',
-      'Circle skirt',
-    ],
-    monthlyFee: 'R2 000',
-    registrationFee: 'R1 200',
-    totalTuition: 'R12 000',
-  },
-]
+import { PROGRAMMES } from '../data/programmes'
 
 const palette = {
   bgDark: '#111110',
@@ -289,22 +171,31 @@ export function HomePage({ onSelectProgramme }: HomePageProps) {
       onSelectProgramme(programmeId)
       return
     }
-    document.getElementById('apply-notice')?.scrollIntoView({ behavior: 'smooth' })
+
+    document
+      .getElementById('apply-notice')
+      ?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
     <div style={styles.root}>
       <section style={styles.heroSection}>
         <div style={styles.container}>
-          <p style={styles.eyebrow}>THE 2027 ACADEMIC YEAR</p>
+          <p style={styles.eyebrow}>
+            THE 2027 ACADEMIC YEAR
+          </p>
+
           <h1 style={styles.heroHeading}>
             Choose your path
             <br />
-            <span style={styles.heroItalic}>in fashion.</span>
+            <span style={styles.heroItalic}>
+              in fashion.
+            </span>
           </h1>
+
           <p style={styles.heroSubcopy}>
-            Explore our programmes, course modules, duration and fees. All amounts are in
-            South African rand (ZAR).
+            Explore our programmes, course modules, duration and
+            fees. All amounts are in South African rand (ZAR).
           </p>
         </div>
       </section>
@@ -313,11 +204,22 @@ export function HomePage({ onSelectProgramme }: HomePageProps) {
         <div style={styles.container}>
           <div>
             {PROGRAMMES.map((programme) => (
-              <article key={programme.id} style={styles.programmeRow}>
+              <article
+                key={programme.id}
+                style={styles.programmeRow}
+              >
                 <div>
-                  <p style={styles.programmeNumber}>{programme.numberLabel}</p>
-                  <h2 style={styles.programmeTitle}>{programme.title}</h2>
-                  <p style={styles.programmeMeta}>{programme.meta}</p>
+                  <p style={styles.programmeNumber}>
+                    {programme.numberLabel}
+                  </p>
+
+                  <h2 style={styles.programmeTitle}>
+                    {programme.title}
+                  </h2>
+
+                  <p style={styles.programmeMeta}>
+                    {programme.meta}
+                  </p>
 
                   {programme.modules.length > 0 && (
                     <ul style={styles.programmeModules}>
@@ -327,32 +229,57 @@ export function HomePage({ onSelectProgramme }: HomePageProps) {
                     </ul>
                   )}
 
-                  {programme.note && <p style={styles.programmeNote}>{programme.note}</p>}
+                  {programme.note && (
+                    <p style={styles.programmeNote}>
+                      {programme.note}
+                    </p>
+                  )}
                 </div>
 
                 <div style={styles.programmeFees}>
                   <div>
-                    <p style={styles.feeAmount}>{programme.monthlyFee}</p>
-                    <p style={styles.feeLabel}>Monthly fee</p>
+                    <p style={styles.feeAmount}>
+                      {programme.monthlyFee}
+                    </p>
+
+                    <p style={styles.feeLabel}>
+                      Monthly fee
+                    </p>
                   </div>
 
                   <div>
-                    <p style={styles.feeAmount}>{programme.registrationFee}</p>
-                    <p style={styles.feeLabel}>Registration fee</p>
+                    <p style={styles.feeAmount}>
+                      {programme.registrationFee}
+                    </p>
+
+                    <p style={styles.feeLabel}>
+                      Registration fee
+                    </p>
                   </div>
                 </div>
 
                 <div style={styles.programmeCta}>
                   <div style={styles.tuitionBlock}>
-                    <p style={styles.feeAmount}>{programme.totalTuition}</p>
-                    <p style={styles.feeLabel}>Total tuition</p>
+                    <p style={styles.feeAmount}>
+                      {programme.totalTuition}
+                    </p>
+
+                    <p style={styles.feeLabel}>
+                      Total tuition
+                    </p>
                   </div>
 
                   <button
                     type="button"
-                    id={programme.id === 'full-time-phase-1' ? 'apply' : undefined}
+                    id={
+                      programme.id === 'full-time-phase-1'
+                        ? 'apply'
+                        : undefined
+                    }
                     style={styles.applyBtn}
-                    onClick={() => handleApplyClick(programme.id)}
+                    onClick={() =>
+                      handleApplyClick(programme.id)
+                    }
                   >
                     APPLY FOR THIS COURSE
                   </button>
@@ -361,10 +288,15 @@ export function HomePage({ onSelectProgramme }: HomePageProps) {
             ))}
           </div>
 
-          <div id="apply-notice" style={styles.admissionsCallout}>
+          <div
+            id="apply-notice"
+            style={styles.admissionsCallout}
+          >
             <p style={{ margin: 0 }}>
-              A registration fee of R1,200 applies to each programme. Applications are reviewed
-              before any payment is requested. Payment instructions are issued only after approval.
+              A registration fee of R1,200 applies to each
+              programme. Applications are reviewed before any
+              payment is requested. Payment instructions are
+              issued only after approval.
             </p>
           </div>
         </div>

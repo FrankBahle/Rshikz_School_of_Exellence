@@ -1,4 +1,3 @@
-
 import {
   lazy,
   Suspense,
@@ -35,14 +34,24 @@ export function AuthPage({
 }: AuthPageProps) {
   const { user, loading } = useAuth();
 
-  const [mode, setMode] = useState<AuthMode>(initialMode);
+  const [mode, setMode] =
+    useState<AuthMode>(initialMode);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
+  const [confirmPassword, setConfirmPassword] =
+    useState('');
+
+  const [showPassword, setShowPassword] =
+    useState(false);
+
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+
+  // ==========================================
+  // AUTHENTICATION MODE
+  // ==========================================
 
   const changeMode = (nextMode: AuthMode) => {
     setMode(nextMode);
@@ -52,6 +61,10 @@ export function AuthPage({
     setError('');
     setMessage('');
   };
+
+  // ==========================================
+  // REGISTRATION, LOGIN AND PASSWORD RESET
+  // ==========================================
 
   const handleSubmit = async (
     event: FormEvent<HTMLFormElement>
@@ -70,7 +83,9 @@ export function AuthPage({
 
     if (mode === 'register') {
       if (password.length < 8) {
-        setError('Your password must contain at least eight characters.');
+        setError(
+          'Your password must contain at least eight characters.',
+        );
         return;
       }
 
@@ -93,46 +108,58 @@ export function AuthPage({
           await verifyEmail(credential.user);
 
           setMessage(
-            'Your account has been created. Please check your email to verify your account.'
+            'Your account has been created. Please check your email to verify your account.',
           );
         } catch {
           setMessage(
-            'Your account has been created. Please request another verification email.'
+            'Your account has been created. Please request another verification email.',
           );
         }
+
       } else if (mode === 'login') {
         await loginUser(cleanEmail, password);
 
-        setMessage('You have signed in successfully.');
+        setMessage(
+          'You have signed in successfully.',
+        );
+
       } else {
         await resetPassword(cleanEmail);
 
         setMessage(
-          'If an account exists for this email address, password reset instructions will be sent.'
+          'If an account exists for this email address, password reset instructions will be sent.',
         );
       }
 
       setPassword('');
       setConfirmPassword('');
       setShowPassword(false);
+
     } catch {
       if (mode === 'login') {
         setError(
-          'Unable to sign in. Please check your email and password and try again.'
+          'Unable to sign in. Please check your email and password and try again.',
         );
+
       } else if (mode === 'register') {
         setError(
-          'Unable to create your account. Please check your details or try signing in.'
+          'Unable to create your account. Please check your details or try signing in.',
         );
+
       } else {
         setError(
-          'Unable to process your password reset request. Please try again.'
+          'Unable to process your password reset request. Please try again.',
         );
       }
+
     } finally {
       setBusy(false);
     }
   };
+
+  // ==========================================
+  // RESEND VERIFICATION EMAIL
+  // ==========================================
 
   const handleVerification = async () => {
     if (!user || user.emailVerified) return;
@@ -145,16 +172,22 @@ export function AuthPage({
       await verifyEmail(user);
 
       setMessage(
-        'A verification email has been sent. Please check your inbox and spam folder.'
+        'A verification email has been sent. Please check your inbox and spam folder.',
       );
+
     } catch {
       setError(
-        'Unable to send a verification email. Please wait a moment and try again.'
+        'Unable to send a verification email. Please wait a moment and try again.',
       );
+
     } finally {
       setBusy(false);
     }
   };
+
+  // ==========================================
+  // CHECK EMAIL VERIFICATION STATUS
+  // ==========================================
 
   const checkVerification = async () => {
     if (!user) return;
@@ -169,21 +202,28 @@ export function AuthPage({
 
       if (user.emailVerified) {
         setMessage(
-          'Your email has been verified successfully. You may now complete your profile.'
+          'Your email has been verified successfully. You may now complete your profile.',
         );
+
       } else {
         setError(
-          'Your email has not been verified yet. Please use the verification link sent to your email.'
+          'Your email has not been verified yet. Please use the verification link sent to your email.',
         );
       }
+
     } catch {
       setError(
-        'Unable to check your verification status. Please try again.'
+        'Unable to check your verification status. Please try again.',
       );
+
     } finally {
       setBusy(false);
     }
   };
+
+  // ==========================================
+  // SIGN OUT
+  // ==========================================
 
   const handleLogout = async () => {
     setError('');
@@ -196,31 +236,45 @@ export function AuthPage({
       setEmail('');
       changeMode('login');
 
-      setMessage('You have signed out successfully.');
+      setMessage(
+        'You have signed out successfully.',
+      );
+
     } catch {
-      setError('Unable to sign out. Please try again.');
+      setError(
+        'Unable to sign out. Please try again.',
+      );
+
     } finally {
       setBusy(false);
     }
   };
 
+  // ==========================================
+  // APPLICANT PORTAL
+  // ==========================================
+
   return (
     <section className="auth-page">
 
-      {/* Left visual panel */}
+      {/* LEFT VISUAL PANEL */}
 
       <div className="auth-visual">
         <div className="auth-visual-content">
+
           <h2>
             Your future.
             <em>By design.</em>
           </h2>
 
-          <p>R.Shikz School of Excellence</p>
+          <p>
+            R.Shikz School of Excellence
+          </p>
+
         </div>
       </div>
 
-      {/* Right authentication panel */}
+      {/* RIGHT APPLICANT PANEL */}
 
       <div className="auth-form-panel">
         <div className="auth-card">
@@ -233,9 +287,10 @@ export function AuthPage({
             <p role="status">
               Checking your session...
             </p>
+
           ) : user ? (
 
-            /* Authenticated applicant account */
+            /* AUTHENTICATED APPLICANT */
 
             <>
               <h1>My account.</h1>
@@ -245,6 +300,7 @@ export function AuthPage({
               </p>
 
               <div className="auth-account-details">
+
                 <span>Email address</span>
 
                 <strong>
@@ -264,19 +320,20 @@ export function AuthPage({
                     ? 'Email verified'
                     : 'Verification pending'}
                 </strong>
+
               </div>
 
-              {programmeId && (
-                <p className="auth-description">
-                  Your programme selection has been
-                  retained for this session.
-                </p>
-              )}
-
-              {/* Email verification controls */}
+              {/* VERIFICATION CONTROLS */}
 
               {!user.emailVerified && (
                 <>
+                  {programmeId && (
+                    <p className="auth-description">
+                      Your programme selection has been
+                      retained for this session.
+                    </p>
+                  )}
+
                   <button
                     type="button"
                     className="auth-submit"
@@ -299,7 +356,7 @@ export function AuthPage({
                 </>
               )}
 
-              {/* Firestore applicant profile */}
+              {/* PERSONAL PROFILE AND APPLICATIONS */}
 
               {user.emailVerified && (
                 <Suspense
@@ -312,11 +369,12 @@ export function AuthPage({
                   <UserProfileForm
                     key={user.uid}
                     user={user}
+                    programmeId={programmeId}
                   />
                 </Suspense>
               )}
 
-              {/* Sign out */}
+              {/* SIGN OUT */}
 
               <button
                 type="button"
@@ -326,11 +384,12 @@ export function AuthPage({
               >
                 Sign out
               </button>
+
             </>
 
           ) : (
 
-            /* Login, registration and password reset */
+            /* LOGIN, REGISTRATION AND PASSWORD RESET */
 
             <>
               <h1>
@@ -354,9 +413,10 @@ export function AuthPage({
                 onSubmit={handleSubmit}
               >
 
-                {/* Email address */}
+                {/* EMAIL ADDRESS */}
 
                 <div className="auth-field">
+
                   <label htmlFor="auth-email">
                     Email address
                   </label>
@@ -373,21 +433,26 @@ export function AuthPage({
                     disabled={busy}
                     required
                   />
+
                 </div>
 
-                {/* Password */}
+                {/* PASSWORD */}
 
                 {mode !== 'reset' && (
                   <div className="auth-field">
+
                     <label htmlFor="auth-password">
                       Password
                     </label>
 
                     <div className="auth-password-field">
+
                       <input
                         id="auth-password"
                         type={
-                          showPassword ? 'text' : 'password'
+                          showPassword
+                            ? 'text'
+                            : 'password'
                         }
                         placeholder="Enter your password"
                         autoComplete={
@@ -396,11 +461,15 @@ export function AuthPage({
                             : 'current-password'
                         }
                         minLength={
-                          mode === 'register' ? 8 : undefined
+                          mode === 'register'
+                            ? 8
+                            : undefined
                         }
                         value={password}
                         onChange={(event) =>
-                          setPassword(event.target.value)
+                          setPassword(
+                            event.target.value,
+                          )
                         }
                         disabled={busy}
                         required
@@ -417,21 +486,25 @@ export function AuthPage({
                         aria-pressed={showPassword}
                         onClick={() =>
                           setShowPassword(
-                            (previous) => !previous
+                            (previous) => !previous,
                           )
                         }
                         disabled={busy}
                       >
-                        {showPassword ? 'Hide' : 'Show'}
+                        {showPassword
+                          ? 'Hide'
+                          : 'Show'}
                       </button>
+
                     </div>
                   </div>
                 )}
 
-                {/* Confirm password */}
+                {/* CONFIRM PASSWORD */}
 
                 {mode === 'register' && (
                   <div className="auth-field">
+
                     <label htmlFor="auth-confirm-password">
                       Confirm password
                     </label>
@@ -439,7 +512,9 @@ export function AuthPage({
                     <input
                       id="auth-confirm-password"
                       type={
-                        showPassword ? 'text' : 'password'
+                        showPassword
+                          ? 'text'
+                          : 'password'
                       }
                       placeholder="Repeat your password"
                       autoComplete="new-password"
@@ -447,7 +522,7 @@ export function AuthPage({
                       value={confirmPassword}
                       onChange={(event) =>
                         setConfirmPassword(
-                          event.target.value
+                          event.target.value,
                         )
                       }
                       disabled={busy}
@@ -457,10 +532,11 @@ export function AuthPage({
                     <p className="auth-hint">
                       Use at least eight characters.
                     </p>
+
                   </div>
                 )}
 
-                {/* Primary action */}
+                {/* PRIMARY ACTION */}
 
                 <button
                   type="submit"
@@ -475,19 +551,25 @@ export function AuthPage({
                         ? 'Send reset instructions'
                         : 'Sign in'}
                 </button>
+
               </form>
 
-              {/* Alternate authentication actions */}
+              {/* ALTERNATIVE AUTHENTICATION ACTIONS */}
 
               <div className="auth-switch">
+
                 {mode === 'login' ? (
                   <>
-                    <p>Don't have an account?</p>
+                    <p>
+                      Don't have an account?
+                    </p>
 
                     <button
                       type="button"
                       className="auth-secondary"
-                      onClick={() => changeMode('register')}
+                      onClick={() =>
+                        changeMode('register')
+                      }
                       disabled={busy}
                     >
                       Create an account
@@ -496,12 +578,15 @@ export function AuthPage({
                     <button
                       type="button"
                       className="auth-link"
-                      onClick={() => changeMode('reset')}
+                      onClick={() =>
+                        changeMode('reset')
+                      }
                       disabled={busy}
                     >
                       Forgot password?
                     </button>
                   </>
+
                 ) : (
                   <>
                     <p>
@@ -513,18 +598,21 @@ export function AuthPage({
                     <button
                       type="button"
                       className="auth-secondary"
-                      onClick={() => changeMode('login')}
+                      onClick={() =>
+                        changeMode('login')
+                      }
                       disabled={busy}
                     >
                       Back to sign in
                     </button>
                   </>
                 )}
+
               </div>
             </>
           )}
 
-          {/* Feedback messages */}
+          {/* FEEDBACK MESSAGES */}
 
           {error && (
             <p className="auth-error" role="alert">

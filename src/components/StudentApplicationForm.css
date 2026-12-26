@@ -1,0 +1,535 @@
+/* ==========================================
+   APPLICATION SECTION
+   ========================================== */
+
+.student-application {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid #d8cfbd;
+  color: #141413;
+}
+
+.application-eyebrow {
+  display: block;
+  color: #8d713c;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.student-application h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+/* ==========================================
+   BACK NAVIGATION
+   ========================================== */
+
+.application-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: #80632f;
+  padding: 8px 0;
+  margin: 0 0 24px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.application-back:hover {
+  color: #141413;
+}
+
+.application-back span {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* ==========================================
+   APPLICATION FORM
+   ========================================== */
+
+.application-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 26px;
+}
+
+.application-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.application-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #141413;
+}
+
+.application-field input,
+.application-field select,
+.application-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 14px 16px;
+  border: 1px solid #d8cfbd;
+  border-radius: 0;
+  background: #faf8f4;
+  color: #141413;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.application-field input:focus,
+.application-field select:focus,
+.application-field textarea:focus {
+  outline: 2px solid #c2a364;
+  outline-offset: 1px;
+  border-color: #c2a364;
+}
+
+.application-field input[readonly] {
+  background: #eae5dc;
+  color: #57534c;
+}
+
+.application-field select {
+  cursor: pointer;
+}
+
+.application-field select option:disabled {
+  color: #969087;
+}
+
+.application-field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.application-field-hint {
+  color: #57534c;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.application-character-count {
+  text-align: right;
+  color: #57534c;
+  font-size: 0.72rem;
+}
+
+/* ==========================================
+   PROGRAMME FEES
+   ========================================== */
+
+.application-fees {
+  padding: 24px;
+  background: #e7e0d3;
+  border: 1px solid #d8cfbd;
+  box-sizing: border-box;
+}
+
+.application-fees h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.45rem;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.application-programme-meta {
+  color: #57534c;
+  font-size: 0.85rem;
+  margin: 0 0 22px;
+}
+
+.application-fee-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+}
+
+.application-fee-row strong {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.application-fee-total {
+  border-top: 1px solid #d2c7b4;
+  padding-top: 16px;
+  margin-top: 18px;
+}
+
+.application-fee-total strong {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.application-payment-notice {
+  margin: 20px 0 0;
+  font-size: 0.75rem;
+  color: #57534c;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   DECLARATION
+   ========================================== */
+
+.application-declaration {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.application-declaration input[type='checkbox'] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  margin: 3px 0 0;
+  accent-color: #8d713c;
+  cursor: pointer;
+}
+
+.application-declaration span {
+  flex: 1;
+}
+
+/* ==========================================
+   APPLICATION FORM ACTIONS
+   ========================================== */
+
+.application-form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.student-application .application-form-actions button {
+  width: 100%;
+  margin: 0;
+}
+
+.student-application button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.student-application button:focus-visible,
+.application-details summary:focus-visible {
+  outline: 2px solid #a88b4d;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   DASHBOARD SUMMARY
+   ========================================== */
+
+.application-dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid #d8cfbd;
+  background: #d8cfbd;
+  margin-top: 26px;
+  margin-bottom: 24px;
+}
+
+.application-dashboard-summary > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: #e7e0d3;
+  padding: 22px 18px;
+}
+
+.application-dashboard-summary strong {
+  color: #141413;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.application-dashboard-summary span {
+  color: #57534c;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+/* ==========================================
+   EMPTY DASHBOARD
+   ========================================== */
+
+.application-empty {
+  padding: 30px 20px;
+  border: 1px dashed #d8cfbd;
+  text-align: center;
+  color: #57534c;
+}
+
+.application-empty h3 {
+  color: #141413;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.application-empty p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   APPLICATION LIST
+   ========================================== */
+
+.application-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.application-record {
+  min-width: 0;
+  padding: 22px;
+  background: #faf8f4;
+  border: 1px solid #d8cfbd;
+  box-sizing: border-box;
+}
+
+.application-record h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.application-record-meta {
+  color: #57534c;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+/* ==========================================
+   APPLICATION STATUS BADGES
+   ========================================== */
+
+.application-status {
+  display: inline-block;
+  padding: 7px 12px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #e7e0d3;
+  color: #57534c;
+}
+
+.application-status--submitted {
+  background: #eee3c9;
+  color: #76591d;
+}
+
+.application-status--under_review {
+  background: #e0e8f2;
+  color: #34527a;
+}
+
+.application-status--approved {
+  background: #e2eee3;
+  color: #285b37;
+}
+
+.application-status--declined {
+  background: #f4e1de;
+  color: #8a3730;
+}
+
+.application-date {
+  font-size: 0.78rem;
+  color: #57534c;
+  margin: 14px 0 0;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   EXPANDABLE APPLICATION DETAILS
+   ========================================== */
+
+.application-details {
+  margin-top: 20px;
+  border-top: 1px solid #ded6c7;
+  padding-top: 16px;
+}
+
+.application-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #80632f;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.application-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.application-details summary::after {
+  content: '+';
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.application-details[open] summary::after {
+  content: '−';
+}
+
+.application-details summary:hover {
+  color: #141413;
+}
+
+.application-detail-list {
+  display: grid;
+  gap: 16px;
+  margin: 22px 0 0;
+  padding: 0;
+}
+
+.application-detail-list > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.application-detail-list dt {
+  font-size: 0.72rem;
+  color: #57534c;
+}
+
+.application-detail-list dd {
+  color: #141413;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.application-detail-message {
+  white-space: pre-wrap;
+}
+
+/* ==========================================
+   DASHBOARD ACTION BUTTONS
+   ========================================== */
+
+.application-dashboard-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 26px;
+  margin-bottom: 20px;
+}
+
+.student-application .application-dashboard-actions button {
+  width: 100%;
+  margin: 0;
+  min-height: 46px;
+}
+
+.application-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.application-add-icon {
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.application-refresh {
+  margin-top: 0;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 480px) {
+  .student-application {
+    margin-top: 28px;
+    padding-top: 24px;
+  }
+
+  .application-fees,
+  .application-record {
+    padding: 18px;
+  }
+
+  .application-fee-total strong {
+    font-size: 1.35rem;
+  }
+
+  .application-fee-row {
+    gap: 10px;
+  }
+
+  .application-dashboard-summary > div {
+    padding: 18px 14px;
+  }
+
+  .application-dashboard-summary strong {
+    font-size: 1.9rem;
+  }
+
+  .application-dashboard-actions {
+    margin-top: 22px;
+  }
+
+  .application-add-button {
+    gap: 8px;
+  }
+}

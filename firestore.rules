@@ -4,31 +4,34 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Check whether the user is authenticated
+    // ==============================
+    // AUTHENTICATION HELPERS
+    // ==============================
+
     function isSignedIn() {
       return request.auth != null;
     }
 
-    // Require a verified email address
     function isEmailVerified() {
       return isSignedIn()
         && request.auth.token.email_verified == true;
     }
 
-    // Check whether the verified user owns the profile
     function isOwner(userId) {
       return isEmailVerified()
         && request.auth.uid == userId;
     }
 
-    // Validate the user's full name
+    // ==============================
+    // PROFILE VALIDATION
+    // ==============================
+
     function validName(name) {
       return name is string
         && name.size() > 0
         && name.size() <= 120;
     }
 
-    // Validate the required profile fields
     function validProfileFields(data) {
       return data.keys().hasAll([
         'uid',
@@ -48,13 +51,123 @@ service cloud.firestore {
       ]);
     }
 
-    // User profile management
+    // ==============================
+    // PROGRAMME VALIDATION
+    // ==============================
+
+    function validProgramme(programmeId) {
+      return programmeId is string
+        && programmeId in [
+          'full-time-phase-1',
+          'full-time-phase-2',
+          'full-time-phase-4',
+          'luggage-and-bag',
+          'designers-refiner',
+          'part-time',
+          'short-course'
+        ];
+    }
+
+    // ==============================
+    // APPLICATION VALIDATION
+    // ==============================
+
+    function validApplicationFields(data) {
+      return data.keys().hasAll([
+        'userId',
+        'programmeId',
+        'academicYear',
+        'fullName',
+        'email',
+        'phoneNumber',
+        'additionalMessage',
+        'declarationAccepted',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'userId',
+        'programmeId',
+        'academicYear',
+        'fullName',
+        'email',
+        'phoneNumber',
+        'additionalMessage',
+        'declarationAccepted',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ]);
+    }
+
+    function validPhoneNumber(phoneNumber) {
+      return phoneNumber is string
+        && phoneNumber.matches('^[+]?[0-9]{7,15}$');
+    }
+
+    function hasMatchingProfile(data) {
+      let profilePath =
+        /databases/$(database)/documents/users/$(request.auth.uid);
+
+      return exists(profilePath)
+        && get(profilePath).data.uid == request.auth.uid
+        && get(profilePath).data.role == 'student'
+        && get(profilePath).data.fullName == data.fullName
+        && get(profilePath).data.email == data.email;
+    }
+
+    function validApplicationId(applicationId, data) {
+      return applicationId ==
+        request.auth.uid + '_2027_' + data.programmeId;
+    }
+
+    function validNewApplication(applicationId, data) {
+      return validApplicationFields(data)
+
+        && data.userId == request.auth.uid
+
+        && validProgramme(data.programmeId)
+
+        && data.academicYear is int
+
+        && data.academicYear == 2027
+
+        && validApplicationId(applicationId, data)
+
+        && validName(data.fullName)
+
+        && data.email is string
+
+        && data.email == request.auth.token.email
+
+        && validPhoneNumber(data.phoneNumber)
+
+        && data.additionalMessage is string
+
+        && data.additionalMessage.size() <= 1000
+
+        && data.declarationAccepted == true
+
+        && data.status == 'submitted'
+
+        && data.createdAt == request.time
+
+        && data.updatedAt == request.time
+
+        && hasMatchingProfile(data);
+    }
+
+    // ==============================
+    // USER PROFILE MANAGEMENT
+    // ==============================
+
     match /users/{userId} {
 
-      // Verified applicants may only read their own profiles
+      // Verified applicants may read their own profiles.
       allow get: if isOwner(userId);
 
-      // Secure student profile creation
+      // Secure student profile creation.
       allow create: if isOwner(userId)
         && validProfileFields(request.resource.data)
         && request.resource.data.uid == userId
@@ -66,7 +179,7 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time;
 
-      // Only permitted personal information may be updated
+      // Only permitted personal information may be updated.
       allow update: if isOwner(userId)
         && validProfileFields(request.resource.data)
         && request.resource.data.diff(resource.data)
@@ -77,11 +190,36 @@ service cloud.firestore {
         && validName(request.resource.data.fullName)
         && request.resource.data.updatedAt == request.time;
 
-      // Prevent unauthorised deletion and listing
+      // Prevent unauthorised deletion and listing.
       allow delete, list: if false;
     }
 
-    // Deny access to all other collections by default
+    // ==============================
+    // STUDENT APPLICATION MANAGEMENT
+    // ==============================
+
+    match /applications/{applicationId} {
+
+      // Verified applicants may read their own applications.
+      allow get, list: if isEmailVerified()
+        && resource.data.userId == request.auth.uid;
+
+      // Accept only valid new applications.
+      allow create: if isEmailVerified()
+        && validNewApplication(
+          applicationId,
+          request.resource.data
+        );
+
+      // Submitted applications cannot be changed
+      // or deleted through the applicant client.
+      allow update, delete: if false;
+    }
+
+    // ==============================
+    // DEFAULT SECURITY POLICY
+    // ==============================
+
     match /{document=**} {
       allow read, write: if false;
     }
